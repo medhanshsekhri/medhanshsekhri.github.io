@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import GlobalBackground from "@/components/GlobalBackground";
 
-const cormorant = Cormorant_Garamond({
-  weight: ["300", "400", "500", "600", "700"],
-  subsets: ["latin"],
+// Self-hosted so the heading font never depends on reaching Google Fonts:
+// `next dev` silently falls back to Times New Roman when that download fails.
+const cormorant = localFont({
+  src: "./fonts/cormorant-garamond-latin.woff2",
+  weight: "300 700",
   variable: "--font-cormorant",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 const SITE_URL = "https://medhanshsekhri.github.io";
