@@ -1,11 +1,52 @@
 1:"$Sreact.fragment"
-2:I[42724,["/_next/static/chunks/0vp59qwqc-c-i.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0bm1-kshbb8p7.js","/_next/static/chunks/06kxtzmrocw0e.js","/_next/static/chunks/0i~xwc9jzshyx.js"],"default"]
-3:I[92349,["/_next/static/chunks/0vp59qwqc-c-i.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0bm1-kshbb8p7.js","/_next/static/chunks/06kxtzmrocw0e.js","/_next/static/chunks/0i~xwc9jzshyx.js"],"default"]
-4:I[44413,["/_next/static/chunks/0vp59qwqc-c-i.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0bm1-kshbb8p7.js","/_next/static/chunks/06kxtzmrocw0e.js","/_next/static/chunks/0i~xwc9jzshyx.js"],"default"]
-5:I[2402,["/_next/static/chunks/0vp59qwqc-c-i.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0bm1-kshbb8p7.js","/_next/static/chunks/06kxtzmrocw0e.js","/_next/static/chunks/0i~xwc9jzshyx.js"],"default"]
-6:I[16507,["/_next/static/chunks/0vp59qwqc-c-i.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0bm1-kshbb8p7.js","/_next/static/chunks/06kxtzmrocw0e.js","/_next/static/chunks/0i~xwc9jzshyx.js"],"default"]
-7:I[63971,["/_next/static/chunks/0vp59qwqc-c-i.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0bm1-kshbb8p7.js","/_next/static/chunks/06kxtzmrocw0e.js","/_next/static/chunks/0i~xwc9jzshyx.js"],"default"]
-8:I[97367,["/_next/static/chunks/0vp59qwqc-c-i.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
-9:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[[["$","$L2",null,{}],["$","main",null,{"id":"main-content","children":[["$","$L3",null,{}],["$","div",null,{"aria-hidden":true,"className":"border-t border-dashed border-border"}],["$","$L4",null,{}],["$","div",null,{"aria-hidden":true,"className":"border-t border-dashed border-border"}],["$","$L5",null,{}],["$","div",null,{"aria-hidden":true,"className":"border-t border-dashed border-border"}],["$","$L6",null,{}],["$","div",null,{"aria-hidden":true,"className":"border-t border-dashed border-border"}],["$","$L7",null,{}]]}],["$","footer",null,{"className":"bg-surface border-t border-dashed border-border py-8 px-5","children":["$","p",null,{"className":"text-center text-muted font-body tracking-wide leading-relaxed","style":{"fontSize":"clamp(10px, 2.5vw, 12px)"},"children":"2026 Medhansh Sekhri · BEng(Hons) + MEng, University of Queensland"}]}]],[["$","script","script-0",{"src":"/_next/static/chunks/0bm1-kshbb8p7.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/06kxtzmrocw0e.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/0i~xwc9jzshyx.js","async":true}]],["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"c-bwsmGVrBny9BbvVH5gT"}
-a:null
+2:"/_next/static/chunks/35vfpt5ewlrv9.js"
+3:I[810,["$2"],"default"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+9:"/_next/static/chunks/1tr0rvvbvsskr.js"
+a:"/_next/static/chunks/2wo-ar6ihk6o_.js"
+b:"/_next/static/chunks/0oxpzps0oii1v.js"
+c:I[42724,["$2","$9","$a","$b"],"default"]
+d:I[92349,["$2","$9","$a","$b"],"default"]
+e:I[44413,["$2","$9","$a","$b"],"default"]
+f:I[2402,["$2","$9","$a","$b"],"default"]
+10:I[16507,["$2","$9","$a","$b"],"default"]
+11:I[63971,["$2","$9","$a","$b"],"default"]
+17:"ViewportBoundary"
+18:I[97367,["$2"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$2"],"$19"]
+1b:"$Sreact.suspense"
+:HL["/_next/static/chunks/2unyww2plt45d.css","style"]
+:HL["https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap","style"]
+7:X
+8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","$Lc",null,{}],["$","main",null,{"id":"main-content","children":[["$","$Ld",null,{}],["$","div",null,{"aria-hidden":true,"className":"border-t border-dashed border-border"}],["$","$Le",null,{}],["$","div",null,{"aria-hidden":true,"className":"border-t border-dashed border-border"}],["$","$Lf",null,{}],["$","div",null,{"aria-hidden":true,"className":"border-t border-dashed border-border"}],["$","$L10",null,{}],["$","div",null,{"aria-hidden":true,"className":"border-t border-dashed border-border"}],["$","$L11",null,{}]]}],["$","footer",null,{"className":"bg-surface border-t border-dashed border-border py-8 px-5","children":["$","p",null,{"className":"text-center text-muted font-body tracking-wide leading-relaxed","style":{"fontSize":"clamp(10px, 2.5vw, 12px)"},"children":"2026 Medhansh Sekhri · BEng(Hons) + MEng, University of Queensland"}]}]],["$L12","$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$7"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2unyww2plt45d.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/35vfpt5ewlrv9.js","async":true}]],["$","html",null,{"lang":"en","className":"ZyRf9a_variable","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"stylesheet","href":"https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Medhansh Sekhri\",\"url\":\"https://medhanshsekhri.github.io\",\"image\":\"https://medhanshsekhri.github.io/og.png\",\"jobTitle\":\"Mechanical & Aerospace Engineering Student\",\"description\":\"Portfolio of Medhansh Sekhri, ME/Aerospace student at UQ, Brisbane. Building autonomous systems from scratch.\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Brisbane\",\"addressRegion\":\"QLD\",\"addressCountry\":\"AU\"},\"alumniOf\":{\"@type\":\"CollegeOrUniversity\",\"name\":\"University of Queensland\"},\"knowsAbout\":[\"Mechanical Engineering\",\"Aerospace Engineering\",\"Embedded Systems\",\"Arduino\",\"C++\",\"Autonomous Systems\"],\"sameAs\":[\"https://github.com/medhanshsekhri\"]}"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{var s=localStorage.getItem('theme');if(s==='dark'||(s===null&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();"}}]]}],["$","body",null,{"className":"min-h-screen","children":[["$","a",null,{"href":"#main-content","className":"sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:border focus:border-border focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-body focus:text-text","children":"Skip to content"}],["$","$L3",null,{}],["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}]]}]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Medhansh Sekhri | Mechanical & Aerospace Engineering"}],["$","meta","1",{"name":"description","content":"Portfolio of Medhansh Sekhri, ME/Aerospace student at UQ, Brisbane. Building autonomous systems from scratch."}],["$","link","2",{"rel":"canonical","href":"https://medhanshsekhri.github.io/"}],["$","meta","3",{"property":"og:title","content":"Medhansh Sekhri | Mechanical & Aerospace Engineering"}],["$","meta","4",{"property":"og:description","content":"Portfolio of Medhansh Sekhri, ME/Aerospace student at UQ, Brisbane. Building autonomous systems from scratch."}],"$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29"]}]}],null]}],"$L2a"]}],"p":"$@2b","v":null,"s":"$7"}},"u":"$@2c","b":"3ON3LTmRHng5_FpYkhTCx"}
+2d:I[97367,["$2"],"OutletBoundary"]
+2f:I[27201,["$2"],"IconMark"]
+12:["$","script","script-0",{"src":"/_next/static/chunks/1tr0rvvbvsskr.js","async":true}]
+13:["$","script","script-1",{"src":"/_next/static/chunks/2wo-ar6ihk6o_.js","async":true}]
+14:["$","script","script-2",{"src":"/_next/static/chunks/0oxpzps0oii1v.js","async":true}]
+15:["$","$L2d",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@2e"}]}]
+1c:["$","meta","5",{"property":"og:url","content":"https://medhanshsekhri.github.io/"}]
+1d:["$","meta","6",{"property":"og:site_name","content":"Medhansh Sekhri"}]
+1e:["$","meta","7",{"property":"og:locale","content":"en_AU"}]
+1f:["$","meta","8",{"property":"og:image","content":"https://medhanshsekhri.github.io/og.png"}]
+20:["$","meta","9",{"property":"og:image:width","content":"1200"}]
+21:["$","meta","10",{"property":"og:image:height","content":"630"}]
+22:["$","meta","11",{"property":"og:image:alt","content":"Medhansh Sekhri - Mechanical & Aerospace Engineering"}]
+23:["$","meta","12",{"property":"og:type","content":"website"}]
+24:["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}]
+25:["$","meta","14",{"name":"twitter:title","content":"Medhansh Sekhri | Mechanical & Aerospace Engineering"}]
+26:["$","meta","15",{"name":"twitter:description","content":"Portfolio of Medhansh Sekhri, ME/Aerospace student at UQ, Brisbane. Building autonomous systems from scratch."}]
+27:["$","meta","16",{"name":"twitter:image","content":"https://medhanshsekhri.github.io/og.png"}]
+28:["$","link","17",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}]
+29:["$","$L2f","18",{}]
+2a:["$","meta",null,{"name":"next-size-adjust","content":""}]
+7:300
+2e:null
+2c:true
+7:C
+6:"$undefined"
+2b:"$undefined"
+16:"$undefined"
