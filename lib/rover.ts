@@ -2,7 +2,7 @@ import type { Project } from "./projects";
 
 /**
  * The obstacle-avoiding rover. Kept out of projects.ts because of the code
- * snippets, which are copied from rover_v9_6.ino ("// ..." marks skipped lines).
+ * snippets, which are copied from rover_v9_7.ino ("// ..." marks skipped lines).
  *
  * The title is a working name. To change it, edit `title` and `slug` here.
  */
@@ -22,7 +22,7 @@ export const ROVER: Project = {
   approach:
     "Took the first build apart and rebuilt it. Did the wiring, soldering and power, ran the floor tests and decided how it should behave. The code was co-made with Claude.",
   result:
-    "Drives a hallway to the door, turns round and comes straight back. Two weaknesses are still open and listed below.",
+    "Drives a hallway to the door, turns round and comes straight back. About 5 out of 5 hallway runs worked on the current version. Two weaknesses are still open and listed below.",
   tech: [
     "Arduino UNO",
     "C++",
@@ -68,33 +68,36 @@ export const ROVER: Project = {
       problem:
         "Sound bounces straight back off a wall it faces square on, but skids away off one at an angle. No echo came back, so the rover read a wall as open road and once pushed against it for about 6 seconds.",
       fix:
-        "“No echo” is no longer trusted on its own. After a turn it checks both front corners, and eases away if a wall is close on either side.",
+        "“No echo” is no longer trusted on its own. After a turn it checks both front corners, and turns away if there’s a wall across one of them.",
       source: "turnToOpenRoad()",
       code: `if (ahead > OPEN_DIST) {
-  rightCorner = lookAt(90 - PEEK_ANGLE);
-  leftCorner  = lookAt(90 + PEEK_ANGLE);
+  rightCorner = lookAt(90 - CHECK_ANGLE);
+  leftCorner  = lookAt(90 + CHECK_ANGLE);
   centreNeck();
 }
 // ...
+} else if (rightCorner < CORNER_NEAR) {
+  turnAwayFrom(false);
 } else if (leftCorner < CORNER_NEAR) {
-  smallTurn(false);   // ease right
+  turnAwayFrom(true);
 }`,
     },
     {
       title: "The same turn never came out the same",
       problem:
-        "Turns were timed. The same 470 milliseconds turned it anywhere from about 75° to 130°, so a U-turn could finish facing a wall.",
+        "Turns were timed. The same 470 milliseconds turned it anywhere from about 75° to 130°. Later, with the battery at 11.5 V, a short 160 millisecond correction didn’t move the wheels at all, and about 5 out of 5 hallway runs failed.",
       fix:
-        "It stopped using the clock to decide when a turn is done. It spins until the sensor gets two readings in a row with nothing within 150 cm.",
-      source: "spinToOpen()",
-      code: `int d = pingOnce();
-if (d == 0 || d > OPEN_DIST) {
-  openCount++;
-} else {
-  openCount = 0;
+        "The sensor now decides when a turn is done, with a time limit only as a backup. For a correction, it points the sensor at the wall and turns until the wall is out of view. On the next version, about 5 out of 5 hallway runs worked.",
+      source: "turnAwayFrom()",
+      code: `startSpin(!wallOnLeft);
+unsigned long start = millis();
+while (millis() - start < MAX_ALIGN_MS) {
+  delay(PING_GAP);
+  int d = pingOnce();
+  if (d == 0 || d > CORNER_NEAR) break;
 }
-if (openCount >= 2 &&
-    millis() - start >= minMs) break;`,
+// ...
+brakeAll();`,
     },
     {
       title: "It looked around too much",
@@ -136,12 +139,12 @@ if (millis() > MAX_RUN_MS) {
     ["Speed cap", "150 / 255 PWM, cruises at 85"],
     ["Slows, then stops", "90 cm, then 50 cm from a wall"],
     ["Safety cut-off", "60 s, or if it stays stuck"],
-    ["Code", "C++ (Arduino)"],
+    ["Code", "C++ (Arduino), version 9.7"],
     ["Size and weight", "[TO MEASURE]"],
   ],
   limits: [
     "It can miss thin objects or clip them with a corner, because the one sensor looks out from the middle. The next step is a small sensor on each front corner.",
-    "After a left turn it can end up running along the skirting board, which slows it down.",
+    "It has no map, so once it turns away from something it carries on in the new direction. It doesn’t find its way back to its old path.",
   ],
   credit:
     "Code co-made with Claude, Anthropic’s AI model. Build, wiring, testing and design decisions by Medhansh Sekhri.",
