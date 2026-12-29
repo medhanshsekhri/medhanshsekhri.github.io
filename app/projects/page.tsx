@@ -8,7 +8,7 @@ import ProjectsChrome from "./ProjectsChrome";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Structures, vehicles, and autonomous systems built by Medhansh Sekhri: an Arduino radar scanner, a flood-resistant station-keeping house, a CO2 dragster, a model rocket, a balsa truss tower, and an autonomous warehouse rover.",
+    "Structures, vehicles, and autonomous systems built by Medhansh Sekhri: an obstacle-avoiding rover, an Arduino radar scanner, a flood-resistant station-keeping house, a CO2 dragster, a model rocket, a balsa truss tower, and an autonomous warehouse rover.",
   alternates: { canonical: "/projects/" },
   openGraph: {
     type: "website",
@@ -54,7 +54,7 @@ export default function ProjectsIndexPage() {
                 href={`/projects/${project.slug}/`}
                 className="group glass-panel rounded-2xl overflow-hidden grid md:grid-cols-[320px_1fr] transition-colors hover:border-white/40"
               >
-                {cover && (
+                {cover ? (
                   <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[220px] overflow-hidden">
                     <img
                       loading="lazy"
@@ -63,6 +63,8 @@ export default function ProjectsIndexPage() {
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
+                ) : (
+                  <div className="blueprint-tile aspect-[4/3] md:aspect-auto md:min-h-[220px]" />
                 )}
 
                 <div className="p-6 md:p-8 flex flex-col justify-center">

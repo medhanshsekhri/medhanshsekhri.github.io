@@ -1,5 +1,5 @@
 /**
- * Single source of truth for the six projects.
+ * Single source of truth for the projects.
  *
  * Reconciled from three previously independent copies that had drifted:
  *   - components/Projects.tsx      PROJECTS (homepage cards)
@@ -12,6 +12,8 @@
  * Array order is the homepage order: entry 0 is the "Latest build" feature.
  * photos[0] is the card image for each project.
  */
+
+import { ROVER } from "./rover";
 
 export interface ProjectPhoto {
   src: string;
@@ -28,6 +30,22 @@ export interface ProjectVideo {
   src: string;
   poster: string;
   label?: string;
+}
+
+export interface ProjectScenario {
+  kind: string;
+  title: string;
+  body: string;
+  diagram: "hallway" | "open-side" | "surprise-box";
+}
+
+export interface ProjectIssue {
+  title: string;
+  problem: string;
+  fix: string;
+  /** Function the snippet comes from, shown above the code. */
+  source: string;
+  code: string;
 }
 
 export interface Project {
@@ -54,9 +72,25 @@ export interface Project {
   github?: string;
   video?: ProjectVideo;
   photos: ProjectPhoto[];
+
+  // Optional sections. A project without them renders the original layout.
+  scenarios?: ProjectScenario[];
+  issues?: ProjectIssue[];
+  specs?: [label: string, value: string][];
+  /** Known weaknesses that are still open. */
+  limits?: string[];
+  /** Fine print under the links. */
+  credit?: string;
+
+  /**
+   * DRAFT ONLY: labelled gaps for material that does not exist yet. Delete
+   * each one as the real photo, video or repo link goes in.
+   */
+  gaps?: { photos?: string[]; video?: string; github?: string };
 }
 
 export const PROJECTS: Project[] = [
+  ROVER,
   {
     slug: "autonomous-radar-scanner",
     title: "Autonomous Radar Scanner",

@@ -7,6 +7,14 @@ import { responsiveImage } from "@/lib/image";
 import ZoomableImages from "@/components/Lightbox";
 import Footer from "@/components/Footer";
 import ProjectsChrome from "../ProjectsChrome";
+import {
+  Gap,
+  IssuesSection,
+  LimitsSection,
+  ScenariosSection,
+  SectionHeading,
+  SpecsSection,
+} from "./CaseStudySections";
 
 const PHOTO_SIZES = "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 264px";
 
@@ -114,6 +122,24 @@ export default function CaseStudy({
           )}
         </ZoomableImages>
 
+        {project.gaps?.photos && (
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
+            {project.gaps.photos.map((label) => (
+              <Gap key={label} label={label} className="aspect-[4/5]" />
+            ))}
+          </div>
+        )}
+
+        {project.scenarios && <ScenariosSection scenarios={project.scenarios} />}
+
+        {project.scenarios && (project.video || project.gaps?.video) && (
+          <SectionHeading title="See it run" sub="The same three problems, back to back." />
+        )}
+
+        {project.gaps?.video && (
+          <Gap label={project.gaps.video} className="aspect-video mb-8" />
+        )}
+
         {project.video && (
           <div className="rounded-lg overflow-hidden mb-8 border border-border">
             <video
@@ -141,6 +167,17 @@ export default function CaseStudy({
           </div>
         )}
 
+        {project.issues && <IssuesSection issues={project.issues} />}
+        {project.specs && <SpecsSection specs={project.specs} />}
+        {project.limits && <LimitsSection limits={project.limits} />}
+
+        {project.issues && (
+          <SectionHeading title="Full code" sub="The complete program is on GitHub." />
+        )}
+        {project.gaps?.github && (
+          <Gap label={project.gaps.github} className="mb-4 py-5" />
+        )}
+
         <div className="flex flex-wrap items-center gap-3">
           {project.github && (
             <a
@@ -160,6 +197,12 @@ export default function CaseStudy({
             <ArrowRight size={13} />
           </Link>
         </div>
+
+        {project.credit && (
+          <p className="mt-6 font-body text-xs text-muted leading-relaxed">
+            {project.credit}
+          </p>
+        )}
 
         {/* Somewhere to go next: the neighbouring projects in the
             lib/projects.ts order, wrapping at both ends. */}
