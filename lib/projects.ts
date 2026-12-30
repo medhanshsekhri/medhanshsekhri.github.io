@@ -30,6 +30,8 @@ export interface ProjectVideo {
   src: string;
   poster: string;
   label?: string;
+  /** Small print under the video. */
+  caption?: string;
 }
 
 /** Still frames of one full turn, named 00.webp, 01.webp and so on. */

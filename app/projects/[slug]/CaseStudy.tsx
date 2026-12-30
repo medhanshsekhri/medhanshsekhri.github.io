@@ -169,6 +169,11 @@ export default function CaseStudy({
             </video>
           </div>
         )}
+        {project.video?.caption && (
+          <p className="-mt-4 mb-8 font-body text-xs text-muted leading-relaxed">
+            {project.video.caption}
+          </p>
+        )}
 
         {project.issues && <IssuesSection issues={project.issues} />}
         {project.specs && <SpecsSection specs={project.specs} />}

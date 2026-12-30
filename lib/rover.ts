@@ -53,8 +53,12 @@ export const ROVER: Project = {
     height: 545,
     alt: "The rover on a turntable",
   },
-  gaps: {
-    video: "Main video: all three scenarios stitched together",
+  video: {
+    src: "/rover_demo.mp4",
+    poster: "/rover_demo_poster.webp",
+    label: "all three problems, one after the other",
+    caption:
+      "The gold trail and the OPEN and BLOCKED areas were drawn on in editing to show what the rover is doing. They aren’t live sensor data. The video has no sound.",
   },
   github: "https://github.com/medhanshsekhri/obstacle-avoiding-rover",
   scenarios: [
