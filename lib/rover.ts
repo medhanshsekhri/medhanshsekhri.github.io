@@ -143,7 +143,8 @@ if (millis() > MAX_RUN_MS) {
     ["Slows, then stops", "90 cm, then 50 cm from a wall"],
     ["Safety cut-off", "60 s, or if it stays stuck"],
     ["Code", "C++ (Arduino), version 9.7"],
-    ["Size and weight", "[TO MEASURE]"],
+    ["Size (L × W × H)", "about 25 × 15 × 10 cm"],
+    ["Weight, ready to drive", "[TO WEIGH]"],
   ],
   limits: [
     "It needs clear space on the open side. In an earlier, tighter box layout, the same code backed up and spun instead of turning cleanly.",
