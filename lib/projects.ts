@@ -30,8 +30,6 @@ export interface ProjectVideo {
   src: string;
   poster: string;
   label?: string;
-  /** Small print under the video. */
-  caption?: string;
 }
 
 /** Still frames of one full turn, named 00.webp, 01.webp and so on. */
@@ -47,8 +45,6 @@ export interface ProjectScenario {
   kind: string;
   title: string;
   body: string;
-  /** What happened in testing. */
-  result?: string;
   diagram: "hallway" | "open-side" | "surprise-box";
 }
 
@@ -76,17 +72,19 @@ export interface Project {
    * framing - a dragster has a Design phase, not a Challenge - so the
    * headings are data rather than a fixed Challenge/Approach/Result.
    */
-  headings: [string, string, string];
+  headings?: [string, string, string];
   /** The three column bodies, paired positionally with `headings`. */
-  challenge: string;
-  approach: string;
-  result: string;
+  challenge?: string;
+  approach?: string;
+  result?: string;
   tech: string[];
   github?: string;
   video?: ProjectVideo;
   photos: ProjectPhoto[];
 
   // Optional sections. A project without them renders the original layout.
+  /** Technical introduction. Replaces the description, outcome and columns. */
+  intro?: string[];
   spin?: ProjectSpin;
   scenarios?: ProjectScenario[];
   issues?: ProjectIssue[];
@@ -95,12 +93,6 @@ export interface Project {
   limits?: string[];
   /** Fine print under the links. */
   credit?: string;
-
-  /**
-   * DRAFT ONLY: labelled gaps for material that does not exist yet. Delete
-   * each one as the real photo, video or repo link goes in.
-   */
-  gaps?: { photos?: string[]; video?: string; github?: string };
 }
 
 export const PROJECTS: Project[] = [

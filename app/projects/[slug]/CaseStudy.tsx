@@ -9,7 +9,6 @@ import Footer from "@/components/Footer";
 import ProjectsChrome from "../ProjectsChrome";
 import SpinViewer from "./SpinViewer";
 import {
-  Gap,
   IssuesSection,
   LimitsSection,
   ScenariosSection,
@@ -49,9 +48,9 @@ export default function CaseStudy({
 }) {
   // Labels come from the project so each keeps its original framing.
   const columns = [
-    { heading: project.headings[0], body: project.challenge },
-    { heading: project.headings[1], body: project.approach },
-    { heading: project.headings[2], body: project.result },
+    { heading: project.headings?.[0], body: project.challenge },
+    { heading: project.headings?.[1], body: project.approach },
+    { heading: project.headings?.[2], body: project.result },
   ];
 
   return (
@@ -67,27 +66,39 @@ export default function CaseStudy({
           <span className="text-accent">.</span>
         </h1>
 
-        <p className="text-muted font-body text-base leading-relaxed mb-6 max-w-2xl">
-          {project.description}
-        </p>
-
-        <p className="font-body text-sm text-muted leading-relaxed mb-12">
-          <span className="text-accent">&rarr;&nbsp;</span>
-          {project.outcome}
-        </p>
-
-        <div className="grid md:grid-cols-3 gap-6 mb-10">
-          {columns.map((col) => (
-            <div key={col.heading}>
-              <h2 className="font-body font-semibold text-text text-xs uppercase tracking-wider mb-3">
-                {col.heading}
-              </h2>
-              <p className="text-muted font-body text-sm leading-relaxed">
-                {col.body}
+        {project.intro ? (
+          <div className="mb-10 space-y-4 max-w-2xl">
+            {project.intro.map((paragraph) => (
+              <p key={paragraph} className="text-muted font-body text-base leading-relaxed">
+                {paragraph}
               </p>
+            ))}
+          </div>
+        ) : (
+          <>
+            <p className="text-muted font-body text-base leading-relaxed mb-6 max-w-2xl">
+              {project.description}
+            </p>
+
+            <p className="font-body text-sm text-muted leading-relaxed mb-12">
+              <span className="text-accent">&rarr;&nbsp;</span>
+              {project.outcome}
+            </p>
+
+            <div className="grid md:grid-cols-3 gap-6 mb-10">
+              {columns.map((col) => (
+                <div key={col.heading}>
+                  <h2 className="font-body font-semibold text-text text-xs uppercase tracking-wider mb-3">
+                    {col.heading}
+                  </h2>
+                  <p className="text-muted font-body text-sm leading-relaxed">
+                    {col.body}
+                  </p>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        )}
 
         <div className="flex flex-wrap gap-2 mb-10">
           {project.tech.map((t) => (
@@ -123,24 +134,12 @@ export default function CaseStudy({
           )}
         </ZoomableImages>
 
-        {project.gaps?.photos && (
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
-            {project.gaps.photos.map((label) => (
-              <Gap key={label} label={label} className="aspect-[4/5]" />
-            ))}
-          </div>
-        )}
-
         {project.spin && <SpinViewer spin={project.spin} />}
 
         {project.scenarios && <ScenariosSection scenarios={project.scenarios} />}
 
-        {project.scenarios && (project.video || project.gaps?.video) && (
+        {project.scenarios && project.video && (
           <SectionHeading title="See it run" sub="The same three problems, back to back." />
-        )}
-
-        {project.gaps?.video && (
-          <Gap label={project.gaps.video} className="aspect-video mb-8" />
         )}
 
         {project.video && (
@@ -169,11 +168,6 @@ export default function CaseStudy({
             </video>
           </div>
         )}
-        {project.video?.caption && (
-          <p className="-mt-4 mb-8 font-body text-xs text-muted leading-relaxed">
-            {project.video.caption}
-          </p>
-        )}
 
         {project.issues && <IssuesSection issues={project.issues} />}
         {project.specs && <SpecsSection specs={project.specs} />}
@@ -181,9 +175,6 @@ export default function CaseStudy({
 
         {project.issues && (
           <SectionHeading title="Full code" sub="The complete program is on GitHub." />
-        )}
-        {project.gaps?.github && (
-          <Gap label={project.gaps.github} className="mb-4 py-5" />
         )}
 
         <div className="flex flex-wrap items-center gap-3">

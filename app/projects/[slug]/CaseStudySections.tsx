@@ -27,17 +27,6 @@ export function SectionHeading({ title, sub }: { title: string; sub?: string }) 
   );
 }
 
-/** Draft placeholder. Dashed so it can't be mistaken for finished content. */
-export function Gap({ label, className }: { label: string; className?: string }) {
-  return (
-    <div
-      className={`flex items-center justify-center text-center px-5 rounded-lg border border-dashed border-accent bg-surface font-body text-sm text-muted ${className ?? ""}`}
-    >
-      {label}
-    </div>
-  );
-}
-
 export function ScenariosSection({ scenarios }: { scenarios: ProjectScenario[] }) {
   return (
     <section>
@@ -60,11 +49,6 @@ export function ScenariosSection({ scenarios }: { scenarios: ProjectScenario[] }
                   {s.title}
                 </h3>
                 <p className="font-body text-sm text-muted leading-relaxed">{s.body}</p>
-                {s.result && (
-                  <p className="font-body text-[13px] font-semibold text-text leading-relaxed mt-3">
-                    {s.result}
-                  </p>
-                )}
               </div>
             </article>
           );
@@ -78,8 +62,8 @@ export function IssuesSection({ issues }: { issues: ProjectIssue[] }) {
   return (
     <section>
       <SectionHeading
-        title="What went wrong, and what fixed it"
-        sub="Earlier versions failed in four main ways. Each fix is shown with the part of the code that does it."
+        title="Design evaluation"
+        sub="Four failure modes found in testing, and the code that corrects each one."
       />
       {issues.map((issue) => (
         <article key={issue.title} className="py-7 border-t border-border">
@@ -88,9 +72,9 @@ export function IssuesSection({ issues }: { issues: ProjectIssue[] }) {
           </h3>
           <div className="grid md:grid-cols-2 gap-x-8 gap-y-5 items-start">
             <div className="font-body text-sm text-muted leading-relaxed">
-              <p className="text-[13px] font-semibold text-text mb-1">What went wrong</p>
+              <p className="text-[13px] font-semibold text-text mb-1">Failure mode</p>
               <p className="mb-4">{issue.problem}</p>
-              <p className="text-[13px] font-semibold text-accent mb-1">What fixed it</p>
+              <p className="text-[13px] font-semibold text-accent mb-1">Corrective action</p>
               <p>{issue.fix}</p>
             </div>
             <figure className="min-w-0 rounded-lg overflow-hidden border border-border bg-surface">
@@ -134,7 +118,7 @@ export function SpecsSection({ specs }: { specs: NonNullable<Project["specs"]> }
 export function LimitsSection({ limits }: { limits: string[] }) {
   return (
     <section>
-      <SectionHeading title="Still to fix" />
+      <SectionHeading title="Limitations and future work" />
       <ul className="list-disc pl-5 space-y-2 font-body text-sm text-muted leading-relaxed">
         {limits.map((limit) => (
           <li key={limit}>{limit}</li>

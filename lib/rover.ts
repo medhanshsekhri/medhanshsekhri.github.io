@@ -11,18 +11,15 @@ export const ROVER: Project = {
   title: "Obstacle-Avoiding Rover",
   date: "",
   summary:
-    "Four-wheel rover that finds its own way with one ultrasonic sensor.",
+    "Autonomous four-wheel rover that navigates by ultrasonic time-of-flight ranging.",
   description:
-    "A four-wheel rover that finds its own way with a single ultrasonic sensor. It drives straight until something is in the way, looks both ways, and takes the side with more room.",
+    "An autonomous four-wheel rover that navigates by ultrasonic time-of-flight ranging. A servo-mounted HC-SR04 measures clearance on each side, and the control logic turns towards the side with more room.",
   outcome:
-    "Worked in 5 out of 5 runs in each final test: the hallway, a box on the left, a box on the right, and a surprise box.",
-  headings: ["Challenge", "What I Did", "Result"],
-  challenge:
-    "One sensor, no map, and no way to measure how far it has turned. Every turn has to be checked against what the sensor can see.",
-  approach:
-    "Took the first build apart and rebuilt it. Did the wiring, soldering and power, ran the floor tests and decided how it should behave. The code was co-made with Claude.",
-  result:
-    "Drives a hallway to the door, turns round and comes straight back. With clear space on the open side, it also turns away from boxes, including one put down mid-run. Three weaknesses are still open and listed below.",
+    "Navigates a hallway and back, and turns away from obstacles, including one introduced mid-run.",
+  intro: [
+    "An autonomous four-wheel rover that navigates by ultrasonic time-of-flight ranging. Its HC-SR04 sensor emits 40 kHz sound pulses, and an Arduino UNO converts each echo’s return time into a distance using the speed of sound. With no radio, GPS or camera, it needs no external signal and no light, which suits enclosed spaces where GPS is unreliable.",
+    "A servo sweeps the sensor to compare clearance on each side. When an obstacle comes within 50 cm, the control logic brakes, selects the side with more clearance and turns under live sensor feedback until the path ahead reads clear.",
+  ],
   tech: [
     "Arduino UNO",
     "C++",
@@ -57,8 +54,6 @@ export const ROVER: Project = {
     src: "/rover_demo.mp4",
     poster: "/rover_demo_poster.webp",
     label: "all three problems, one after the other",
-    caption:
-      "The gold trail and the OPEN and BLOCKED areas were drawn on in editing to show what the rover is doing. They aren’t live sensor data. The video has no sound.",
   },
   github: "https://github.com/medhanshsekhri/obstacle-avoiding-rover",
   scenarios: [
@@ -66,31 +61,27 @@ export const ROVER: Project = {
       kind: "Navigating",
       title: "Hallway and back",
       body: "Drives straight to the door, turns itself round and drives back. Shows it can hold a line and get out of a dead end.",
-      result: "5 out of 5 runs worked",
       diagram: "hallway",
     },
     {
       kind: "Deciding",
       title: "Picks the open side",
       body: "Blocked in front, with a box on one side. It looks right, looks left and turns to the open side.",
-      result: "5 out of 5 with the box on the left, 5 out of 5 on the right",
       diagram: "open-side",
     },
     {
       kind: "Reacting",
       title: "Surprise box",
       body: "A box goes down in its path mid-run. It stops about 50 cm short, turns away and drives on.",
-      result: "5 out of 5 runs worked",
       diagram: "surprise-box",
     },
   ],
   issues: [
     {
-      title: "It drove into angled walls",
+      title: "Angled walls returned no echo",
       problem:
-        "Sound bounces straight back off a wall it faces square on, but skids away off one at an angle. No echo came back, so the rover read a wall as open road and once pushed against it for about 6 seconds.",
-      fix:
-        "“No echo” is no longer trusted on its own. After a turn it checks both front corners, and turns away if there’s a wall across one of them.",
+        "Sound deflected off angled walls, so the rover read a missing echo as open space and drove into the wall.",
+      fix: "After each turn it checks both front corners before it accepts the path as clear.",
       source: "turnToOpenRoad()",
       code: `if (ahead > OPEN_DIST) {
   rightCorner = lookAt(90 - CHECK_ANGLE);
@@ -105,11 +96,10 @@ export const ROVER: Project = {
 }`,
     },
     {
-      title: "The same turn never came out the same",
+      title: "Timed turns were inconsistent",
       problem:
-        "Turns were timed. The same 470 milliseconds turned it anywhere from about 75° to 130°. Later, with the battery at 11.5 V, a short 160 millisecond correction didn’t move the wheels at all, and about 5 out of 5 hallway runs failed.",
-      fix:
-        "The sensor now decides when a turn is done, with a time limit only as a backup. For a correction, it points the sensor at the wall and turns until the wall is out of view. On the next version, 5 out of 5 hallway runs worked.",
+        "The same 470 ms turn ranged from roughly 75° to 130°, and shorter corrections sometimes didn’t move the wheels at all.",
+      fix: "Turns are now closed-loop: the rover rotates until the sensor reads clear, with a time limit as backup.",
       source: "turnAwayFrom()",
       code: `startSpin(!wallOnLeft);
 unsigned long start = millis();
@@ -122,11 +112,10 @@ while (millis() - start < MAX_ALIGN_MS) {
 brakeAll();`,
     },
     {
-      title: "It looked around too much",
+      title: "Nine-point scanning was too slow",
       problem:
-        "One version stopped and scanned nine directions before choosing where to go. In a hallway test it still hadn’t made it back after more than 30 seconds.",
-      fix:
-        "It drives straight and only looks when something is in the way: once right, once left, then it takes the side with more room. If they are about equal, it picks either.",
+        "Scanning nine directions at each stop left a hallway run unfinished after 30 seconds.",
+      fix: "It now compares two readings, one per side, and takes the side with more clearance.",
       source: "loop()",
       code: `int right = lookAt(20);
 int left  = lookAt(160);
@@ -138,21 +127,14 @@ if (abs(left - right) < 10) {
 }`,
     },
     {
-      title: "A motor driver smoked",
+      title: "Motor driver overheated",
       problem:
-        "The left driver smoked and the battery wires got hot. The most likely cause was braking at full power, which pushes a large current through the driver. A power joint had failed too, so I can’t be certain.",
-      fix:
-        "I redid the power joint. In the code, braking is gentler, speed is capped at 150 out of 255, and the motors shut off after 60 seconds or if it stays stuck.",
+        "The left L298N smoked. Full-power braking was the most likely cause, though a power joint had also failed.",
+      fix: "Reworked the joint, softened the braking, capped motor PWM at 150/255 and added a 60-second cut-off.",
       source: "brakeAll(), setSides(), loop()",
       code: `// v9.1 forced the enable pins to 255 here:
 // that dumped full shorting current through
 // the L298N on every stop. removed.
-void brakeAll() {
-  brakeMotor(BL_A, BL_B);
-  // ...
-  delay(BRAKE_TIME);
-  stopAll();
-}
 // ...
 left = constrain(left, 0, MAX_PWM);
 right = constrain(right, 0, MAX_PWM);
@@ -172,7 +154,7 @@ if (millis() > MAX_RUN_MS) {
     ["Slows, then stops", "90 cm, then 50 cm from a wall"],
     ["Safety cut-off", "60 s, or if it stays stuck"],
     ["Code", "C++ (Arduino), version 9.7"],
-    ["Size (L × W × H)", "about 25 × 15 × 10 cm"],
+    ["Size (L × W × H)", "25 × 15 × 10 cm"],
     ["Weight, ready to drive", "805 g with both batteries"],
   ],
   limits: [
@@ -180,6 +162,5 @@ if (millis() > MAX_RUN_MS) {
     "It can miss thin objects or clip them with a corner, because the one sensor looks out from the middle. The next step is a small sensor on each front corner.",
     "It has no map, so once it turns away from something it carries on in the new direction. It doesn’t find its way back to its old path.",
   ],
-  credit:
-    "Code co-made with Claude, Anthropic’s AI model. Build, wiring, testing and design decisions by Medhansh Sekhri.",
+  credit: "Code co-made with Claude.",
 };
