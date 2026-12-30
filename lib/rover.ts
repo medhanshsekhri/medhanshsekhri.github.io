@@ -55,8 +55,8 @@ export const ROVER: Project = {
   },
   gaps: {
     video: "Main video: all three scenarios stitched together",
-    github: "GitHub link goes here once the rover repo exists",
   },
+  github: "https://github.com/medhanshsekhri/obstacle-avoiding-rover",
   scenarios: [
     {
       kind: "Navigating",
