@@ -104,22 +104,23 @@ export interface Project {
 export const PROJECTS: Project[] = [
   ROVER,
   {
+    // Old name kept in the address so links that are already shared still work.
     slug: "autonomous-radar-scanner",
-    title: "Autonomous Radar Scanner",
+    title: "Ultrasonic Obstacle Scanner",
     date: "",
     summary:
       "Real-time 180° object detection built from scratch in C++, the sensing foundation of an autonomous drone.",
     description:
-      "A 180° ultrasonic radar built around an Arduino UNO: an HC-SR04 rangefinder on a servo sweeps the field of view while a Processing app renders detections in real time. All sweep and detection logic written from scratch in C++.",
+      "A 180° ultrasonic scanner built around an Arduino UNO: an HC-SR04 rangefinder on a servo sweeps the field of view while a Processing app renders detections in real time. All sweep and detection logic written from scratch in C++.",
     outcome:
-      "Real-time object mapping across the full 180° sweep with a live radar display.",
+      "Real-time object mapping across the full 180° sweep with a live radar-style display.",
     headings: ["Challenge", "What I Did", "Result"],
     challenge:
       "Debugging embedded hardware with no prior experience. Staying methodical when nothing worked and every path seemed like a dead end.",
     approach:
-      "Taught myself C++ from scratch. Wrote all sweep and detection logic. Resolved a critical servo mounting failure. Built a live radar visualisation UI in Processing.",
+      "Taught myself C++ from scratch. Wrote all sweep and detection logic. Resolved a critical servo mounting failure. Built a live radar-style display in Processing.",
     result:
-      "Fully functioning radar scanner with live UI. Real-time object mapping at 180°. Code is public on GitHub.",
+      "Fully functioning ultrasonic scanner with a live display. Real-time object mapping at 180°. Code is public on GitHub.",
     tech: [
       "C++",
       "Arduino UNO",
@@ -131,16 +132,16 @@ export const PROJECTS: Project[] = [
     github: "https://github.com/medhanshsekhri/Arduino-Radar-Scanner",
     video: { src: "/video1.mp4", poster: "/frontview.webp", label: "Live sweep" },
     photos: [
-      { src: "/frontview.webp", alt: "Radar scanner, front view" },
-      { src: "/topview.webp", alt: "Radar scanner, top view" },
-      { src: "/sideview.webp", alt: "Radar scanner, side view" },
+      { src: "/frontview.webp", alt: "Ultrasonic scanner, front view" },
+      { src: "/topview.webp", alt: "Ultrasonic scanner, top view" },
+      { src: "/sideview.webp", alt: "Ultrasonic scanner, side view" },
       {
         src: "/topview2.webp",
-        alt: "Radar scanner wiring: the HC-SR04 sensor and Arduino held beside the breadboard",
+        alt: "Ultrasonic scanner wiring: the HC-SR04 sensor and Arduino held beside the breadboard",
       },
       {
         src: "/circuit_image.webp",
-        alt: "Radar circuit diagram",
+        alt: "Ultrasonic scanner circuit diagram",
         fit: "contain",
       },
     ],

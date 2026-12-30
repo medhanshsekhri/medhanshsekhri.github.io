@@ -21,7 +21,7 @@ const LAST = " Sekhri.";
 /* The things actually built — each one is a project in the section below.
    Colors come from the theme's --name-* hero palette so both themes hold. */
 const BUILDS = [
-  { text: "ultrasonic radar scanners", color: "var(--name-1)" },
+  { text: "ultrasonic obstacle scanners", color: "var(--name-1)" },
   { text: "flood-resistant housing", color: "var(--name-5)" },
   { text: "model rockets", color: "var(--name-3)" },
   { text: "balsa truss towers", color: "var(--name-4)" },
@@ -92,7 +92,7 @@ function BuildCarousel({ fontSize }: { fontSize: string }) {
   if (reduce) {
     return (
       <p className="text-muted font-body" style={{ fontSize }}>
-        I build radar scanners, flood-resistant housing, model rockets, truss
+        I build ultrasonic obstacle scanners, flood-resistant housing, model rockets, truss
         towers, and obstacle-dodging rovers.
       </p>
     );
@@ -101,7 +101,7 @@ function BuildCarousel({ fontSize }: { fontSize: string }) {
   return (
     <p className="text-muted font-body" style={{ fontSize }}>
       <span className="sr-only">
-        I build radar scanners, flood-resistant housing, model rockets, truss
+        I build ultrasonic obstacle scanners, flood-resistant housing, model rockets, truss
         towers, and obstacle-dodging rovers.
       </span>
       <span aria-hidden>I build </span>
