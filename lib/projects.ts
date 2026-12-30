@@ -36,6 +36,8 @@ export interface ProjectScenario {
   kind: string;
   title: string;
   body: string;
+  /** What happened in testing. */
+  result?: string;
   diagram: "hallway" | "open-side" | "surprise-box";
 }
 

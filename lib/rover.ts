@@ -15,14 +15,14 @@ export const ROVER: Project = {
   description:
     "A four-wheel rover that finds its own way with a single ultrasonic sensor. It drives straight until something is in the way, looks both ways, and takes the side with more room.",
   outcome:
-    "Reached the end of a hallway, turned itself round and drove straight back.",
+    "Worked in 5 out of 5 runs in each final test: the hallway, a box on the left, a box on the right, and a surprise box.",
   headings: ["Challenge", "What I Did", "Result"],
   challenge:
     "One sensor, no map, and no way to measure how far it has turned. Every turn has to be checked against what the sensor can see.",
   approach:
     "Took the first build apart and rebuilt it. Did the wiring, soldering and power, ran the floor tests and decided how it should behave. The code was co-made with Claude.",
   result:
-    "Drives a hallway to the door, turns round and comes straight back. About 5 out of 5 hallway runs worked on the current version. Two weaknesses are still open and listed below.",
+    "Drives a hallway to the door, turns round and comes straight back. With clear space on the open side, it also turns away from boxes, including one put down mid-run. Three weaknesses are still open and listed below.",
   tech: [
     "Arduino UNO",
     "C++",
@@ -47,18 +47,21 @@ export const ROVER: Project = {
       kind: "Navigating",
       title: "Hallway and back",
       body: "Drives straight to the door, turns itself round and drives back. Shows it can hold a line and get out of a dead end.",
+      result: "5 out of 5 runs worked",
       diagram: "hallway",
     },
     {
       kind: "Deciding",
       title: "Picks the open side",
-      body: "Blocked in front, with a box on one side. It looks right, looks left and takes the side with more room.",
+      body: "Blocked in front, with a box on one side. It looks right, looks left and turns to the open side.",
+      result: "5 out of 5 with the box on the left, 5 out of 5 on the right",
       diagram: "open-side",
     },
     {
       kind: "Reacting",
       title: "Surprise box",
       body: "A box goes down in its path mid-run. It stops about 50 cm short, turns away and drives on.",
+      result: "5 out of 5 runs worked",
       diagram: "surprise-box",
     },
   ],
@@ -87,7 +90,7 @@ export const ROVER: Project = {
       problem:
         "Turns were timed. The same 470 milliseconds turned it anywhere from about 75° to 130°. Later, with the battery at 11.5 V, a short 160 millisecond correction didn’t move the wheels at all, and about 5 out of 5 hallway runs failed.",
       fix:
-        "The sensor now decides when a turn is done, with a time limit only as a backup. For a correction, it points the sensor at the wall and turns until the wall is out of view. On the next version, about 5 out of 5 hallway runs worked.",
+        "The sensor now decides when a turn is done, with a time limit only as a backup. For a correction, it points the sensor at the wall and turns until the wall is out of view. On the next version, 5 out of 5 hallway runs worked.",
       source: "turnAwayFrom()",
       code: `startSpin(!wallOnLeft);
 unsigned long start = millis();
@@ -143,6 +146,7 @@ if (millis() > MAX_RUN_MS) {
     ["Size and weight", "[TO MEASURE]"],
   ],
   limits: [
+    "It needs clear space on the open side. In an earlier, tighter box layout, the same code backed up and spun instead of turning cleanly.",
     "It can miss thin objects or clip them with a corner, because the one sensor looks out from the middle. The next step is a small sensor on each front corner.",
     "It has no map, so once it turns away from something it carries on in the new direction. It doesn’t find its way back to its old path.",
   ],

@@ -60,6 +60,11 @@ export function ScenariosSection({ scenarios }: { scenarios: ProjectScenario[] }
                   {s.title}
                 </h3>
                 <p className="font-body text-sm text-muted leading-relaxed">{s.body}</p>
+                {s.result && (
+                  <p className="font-body text-[13px] font-semibold text-text leading-relaxed mt-3">
+                    {s.result}
+                  </p>
+                )}
               </div>
             </article>
           );
