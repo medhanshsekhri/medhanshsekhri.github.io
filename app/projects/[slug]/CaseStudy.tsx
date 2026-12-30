@@ -7,6 +7,7 @@ import { responsiveImage } from "@/lib/image";
 import ZoomableImages from "@/components/Lightbox";
 import Footer from "@/components/Footer";
 import ProjectsChrome from "../ProjectsChrome";
+import SpinViewer from "./SpinViewer";
 import {
   Gap,
   IssuesSection,
@@ -129,6 +130,8 @@ export default function CaseStudy({
             ))}
           </div>
         )}
+
+        {project.spin && <SpinViewer spin={project.spin} />}
 
         {project.scenarios && <ScenariosSection scenarios={project.scenarios} />}
 

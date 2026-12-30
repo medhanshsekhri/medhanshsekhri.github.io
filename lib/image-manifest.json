@@ -79,13 +79,25 @@
     "w": 695,
     "w2x": 1390
   },
+  "/rover_angle.webp": {
+    "w": 896,
+    "w2x": 1792
+  },
   "/rover_front.webp": {
     "w": 591,
     "w2x": 887
   },
+  "/rover_left.webp": {
+    "w": 591,
+    "w2x": 1182
+  },
   "/rover_side.webp": {
     "w": 341,
     "w2x": 682
+  },
+  "/rover_top.webp": {
+    "w": 591,
+    "w2x": 1182
   },
   "/sideview.webp": {
     "w": 341,

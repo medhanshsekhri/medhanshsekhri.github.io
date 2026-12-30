@@ -32,6 +32,15 @@ export interface ProjectVideo {
   label?: string;
 }
 
+/** Still frames of one full turn, named 00.webp, 01.webp and so on. */
+export interface ProjectSpin {
+  dir: string;
+  count: number;
+  width: number;
+  height: number;
+  alt: string;
+}
+
 export interface ProjectScenario {
   kind: string;
   title: string;
@@ -76,6 +85,7 @@ export interface Project {
   photos: ProjectPhoto[];
 
   // Optional sections. A project without them renders the original layout.
+  spin?: ProjectSpin;
   scenarios?: ProjectScenario[];
   issues?: ProjectIssue[];
   specs?: [label: string, value: string][];

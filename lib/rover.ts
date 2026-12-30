@@ -32,13 +32,28 @@ export const ROVER: Project = {
     "3S LiPo",
     "Embedded Systems",
   ],
-  photos: [],
+  photos: [
+    {
+      src: "/rover_angle.webp",
+      alt: "The rover from the front at an angle, with the ultrasonic sensor on its servo at the nose",
+    },
+    {
+      src: "/rover_top.webp",
+      alt: "The rover from above, showing the Arduino, the two motor drivers and the wiring",
+    },
+    {
+      src: "/rover_left.webp",
+      alt: "The rover from the side, with the sensor at the left end",
+    },
+  ],
+  spin: {
+    dir: "/rover-spin",
+    count: 48,
+    width: 925,
+    height: 545,
+    alt: "The rover on a turntable",
+  },
   gaps: {
-    photos: [
-      "Photo 1: front, three-quarter view",
-      "Photo 2: from above, wiring visible",
-      "Photo 3: on the floor, mid-run",
-    ],
     video: "Main video: all three scenarios stitched together",
     github: "GitHub link goes here once the rover repo exists",
   },
@@ -124,8 +139,18 @@ if (abs(left - right) < 10) {
         "The left driver smoked and the battery wires got hot. The most likely cause was braking at full power, which pushes a large current through the driver. A power joint had failed too, so I can’t be certain.",
       fix:
         "I redid the power joint. In the code, braking is gentler, speed is capped at 150 out of 255, and the motors shut off after 60 seconds or if it stays stuck.",
-      source: "setSides(), loop()",
-      code: `left = constrain(left, 0, MAX_PWM);
+      source: "brakeAll(), setSides(), loop()",
+      code: `// v9.1 forced the enable pins to 255 here:
+// that dumped full shorting current through
+// the L298N on every stop. removed.
+void brakeAll() {
+  brakeMotor(BL_A, BL_B);
+  // ...
+  delay(BRAKE_TIME);
+  stopAll();
+}
+// ...
+left = constrain(left, 0, MAX_PWM);
 right = constrain(right, 0, MAX_PWM);
 // ...
 if (millis() > MAX_RUN_MS) {
@@ -144,7 +169,7 @@ if (millis() > MAX_RUN_MS) {
     ["Safety cut-off", "60 s, or if it stays stuck"],
     ["Code", "C++ (Arduino), version 9.7"],
     ["Size (L × W × H)", "about 25 × 15 × 10 cm"],
-    ["Weight, ready to drive", "[TO WEIGH]"],
+    ["Weight, ready to drive", "805 g with both batteries"],
   ],
   limits: [
     "It needs clear space on the open side. In an earlier, tighter box layout, the same code backed up and spun instead of turning cleanly.",

@@ -56,6 +56,13 @@ const DISPLAY_WIDTHS = {
   // Grid card (591) vs /projects single-photo column (695 at 767px mobile:
   // 767 - 40 page padding - 32 card padding = 695). The page wins.
   "dragster.jpg": 695,
+
+  // --- Obstacle-avoiding rover ---
+  // rover_angle is the cover, so it fills the Home featured card (896).
+  "rover_angle.jpg": 896,
+  "rover_top.jpg": 591,
+  "rover_left.jpg": 591,
+
   "rocket_upright.jpg": 695,
 
   // --- Home: Projects modal galleries ---
@@ -139,6 +146,7 @@ const LIGHTBOX_IMAGES = new Set([
   "rocket.jpg",                                                   // rocket
   "tower_top.jpg", "tower_side.jpg",                              // tower 2-up
   "rover_front.jpg", "rover_side.jpg",                            // rover 2-up
+  "rover_angle.jpg", "rover_top.jpg", "rover_left.jpg",           // obstacle rover
 ]);
 
 const RASTER = /\.(jpe?g|png|webp)$/i;
